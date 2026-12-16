@@ -22,8 +22,8 @@ val distributionSettings = Seq(
 )
 
 val awsSdkV2Version = "2.54.5"
-val jacksonVersion = "2.21.7"
-val jacksonAnnotationsVersion = "2.21"
+val jacksonVersion = "2.21.9"
+val jacksonAnnotationsVersion = "2.23"
 
 val jacksonOverrides = Seq(
   "com.fasterxml.jackson.core" % "jackson-core" % jacksonVersion,
