@@ -36,6 +36,9 @@ val jacksonOverrides = Seq(
   "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonVersion
 )
 
+// Fixes lz4-java <= 1.11.3 vulnerability, pulled in transitively by Play
+val lz4JavaOverride = "at.yawk.lz4" % "lz4-java" % "1.11.4"
+
 lazy val associatedPressFeed =
   Project("associated-press-feed", file("associated-press"))
     .enablePlugins(PlayScala, JDebPackaging, SystemdPlugin)
@@ -49,7 +52,7 @@ lazy val associatedPressFeed =
         "com.gu" %% "simple-configuration-ssm" % "13.0.1",
         "org.scalatest" %% "scalatest" % "3.2.20" % "test"
       ),
-      dependencyOverrides ++= jacksonOverrides,
+      dependencyOverrides ++= jacksonOverrides :+ lz4JavaOverride,
       routesGenerator := InjectedRoutesGenerator,
       PlayKeys.playDefaultPort := 8855,
       Debian / packageName := normalizedName.value,
