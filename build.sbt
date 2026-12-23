@@ -36,6 +36,10 @@ val jacksonOverrides = Seq(
   "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonVersion
 )
 
+val guavaOverrides = Seq(
+  "com.google.guava" % "guava" % "33.7.2-jre"
+)
+
 lazy val associatedPressFeed =
   Project("associated-press-feed", file("associated-press"))
     .enablePlugins(PlayScala, JDebPackaging, SystemdPlugin)
@@ -49,7 +53,7 @@ lazy val associatedPressFeed =
         "com.gu" %% "simple-configuration-ssm" % "13.0.1",
         "org.scalatest" %% "scalatest" % "3.2.20" % "test"
       ),
-      dependencyOverrides ++= jacksonOverrides,
+      dependencyOverrides ++= jacksonOverrides ++ guavaOverrides,
       routesGenerator := InjectedRoutesGenerator,
       PlayKeys.playDefaultPort := 8855,
       Debian / packageName := normalizedName.value,
